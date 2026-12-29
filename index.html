@@ -207,9 +207,18 @@
     }
 
     .trellis-card {
-      flex: 1 1 240px;
-      max-width: none;
-      text-align: left;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .trellis-card .card-title {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .trellis-card:hover .card-title,
+    .trellis-card:focus-visible .card-title {
+      text-decoration: underline;
     }
 
     a:focus-visible, input:focus-visible {
@@ -325,7 +334,7 @@
           <p>Projects I'm part of beyond my own GitHub repositories.</p>
 
           <div class="project-cards">
-            <a class="aero-btn trellis-card" href="https://trls.uk" target="_blank" rel="noopener noreferrer" aria-label="Visit Trellis at trls.uk">
+            <a class="card trellis-card" href="https://trls.uk" target="_blank" rel="noopener noreferrer" aria-label="Visit Trellis at trls.uk">
               <h3 class="card-title h5">Trellis</h3>
               <p class="card-text mb-0">
                 Yes, it's another Vine revival. Developed by ConsciousBone, calvink19, Astro15, and MavrikSB.

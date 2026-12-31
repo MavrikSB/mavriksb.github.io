@@ -1,595 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f0f0f" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MavrikSB</title>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&amp;family=Cousine&amp;display=swap" rel="stylesheet">
   <style>
-    html, body {
-      min-height: 100%;
-      margin: 0;
-      padding: 0;
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #464646;
     }
 
     body {
-      font-family: 'Segoe UI', 'Inter', sans-serif;
-      background: linear-gradient(to bottom right, #0f0f0f, #1c1c1c);
-      color: #e0e0e0;
-      animation: fadeIn 1.2s ease-out;
+      margin: 0;
+      padding: 10px;
+      font: 15px/1.5 Tahoma, Verdana, Arimo, Arial, sans-serif;
+      color: #f2f2f2;
+      overflow-wrap: break-word;
     }
 
-    .page-wrapper {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+    #bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, #0c0c0c, #313131 30%, #464646 50%, #656565 70%, #8e8e8e);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    #wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #262626;
+      border: 1px solid #6a6a6a;
     }
 
-    header {
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.08),
-        rgba(255, 255, 255, 0.01)
-      );
-      backdrop-filter: blur(10px);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
-      text-shadow: 0 0 3px #000;
-    }
-
-    header nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 2rem;
+    #banner {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     a {
-      color: #d0eaff;
+      color: #fff;
+    }
+
+    a:visited {
+      color: #c4c4c4;
     }
 
     a:hover {
-      color: #fff;
+      color: #000;
+      background: #fff;
     }
 
-    header a {
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    header a[aria-current="page"] {
-      color: #fff;
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
-    }
-
-    main.container {
-      flex: 1;
-      width: calc(100% - 2rem);
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 2rem;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(15px);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.2),
-                  0 6px 18px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    h1, h2, h3, h4 {
-      color: #fff;
-      text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
-    }
-
-    .projects {
-      margin-top: 3rem;
-    }
-
-    .project-search {
-      max-width: 420px;
-      margin: 1rem 0;
-    }
-
-    .project-search label {
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .project-search input {
-      width: 100%;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.3);
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4);
-      color: #fff;
-      font: inherit;
-    }
-
-    .project-search input::placeholder {
-      color: #bbb;
-    }
-
-    .project-search input:disabled {
-      opacity: 0.65;
-    }
-
-    .project-cards {
+    #menu {
       display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin-top: 1rem;
+      border-top: 1px solid #a5a5a5;
+      border-bottom: 1px solid #000;
+      background: linear-gradient(#8e8e8e, #656565 50%, #3c3c3c 50%, #575757);
     }
 
-    .project-cards .card {
-      background-color: rgba(30, 30, 30, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 1rem;
-      flex: 1 1 240px;
-      min-width: 0;
-      max-width: 280px;
-      backdrop-filter: blur(6px);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.05),
-                  0 0 8px rgba(0, 0, 0, 0.4);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    #menu a {
+      flex: auto;
+      padding: 12px 4px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      text-shadow: 1px 1px 1px #000;
+      color: #fff;
+      border-right: 1px solid #242424;
+    }
+
+    #menu a:last-child {
+      border-right: none;
+    }
+
+    #menu a:hover {
+      background: #777;
+    }
+
+    #menu a.active {
+      color: #111;
+      text-shadow: none;
+      background: linear-gradient(#fff, #d2d2d2);
+    }
+
+    #content {
+      padding: 14px 12px 4px;
+      min-height: 340px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    h1, h2 {
+      margin: 0 0 12px;
+      padding: 6px 10px;
+      font-size: 17px;
+      line-height: 1.3;
+      border: 1px solid #6a6a6a;
+      background: linear-gradient(#575757, #353535);
+    }
+
+    h2 {
+      margin-top: 26px;
+    }
+
+    h3 {
+      margin: 22px 0 4px;
+      font-size: 15px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      list-style: square;
+    }
+
+    ul li {
+      padding: 8px 0;
+      border-bottom: 1px dotted #6a6a6a;
+    }
+
+    ul p {
+      margin: 0;
+    }
+
+    small {
+      font-size: 13px;
+      color: #b9b9b9;
+    }
+
+    ol {
+      padding-left: 26px;
+    }
+
+    code {
+      font: 13px/1.5 "Courier New", Cousine, monospace;
       overflow-wrap: anywhere;
     }
 
-    .project-cards .card:hover,
-    .project-cards .card:focus-within {
-      transform: scale(1.02);
-      box-shadow: 0 0 15px rgba(0, 150, 255, 0.3);
+    .box {
+      display: block;
+      padding: 8px;
+      border: 1px solid #000;
+      background: #151515;
     }
 
-    .card-title a {
-      color: #fff;
-      text-decoration: none;
+    button {
+      margin: 10px 0 18px;
+      padding: 9px 16px;
+      font: inherit;
+      color: #111;
+      border: 1px solid #000;
+      border-radius: 3px;
+      background: linear-gradient(#fff, #e4e4e4 50%, #cbcbcb 50%, #dadada);
+      cursor: pointer;
     }
 
-    .card-title a:hover {
+    summary {
+      padding: 10px 0;
       text-decoration: underline;
+      cursor: pointer;
     }
 
-    .card-text, .repo-details, #projects-status {
-      color: #ccc;
-    }
-
-    .repo-details {
-      margin-top: auto;
-      padding-top: 0.5rem;
-      font-size: 0.875rem;
-    }
-
-    .aero-btn {
-      display: inline-block;
-      padding: 0.3rem 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 6px;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.2),
-        rgba(200, 200, 200, 0.1)
-      );
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.6),
-                  0 3px 8px rgba(0, 0, 0, 0.4);
-      color: #fff;
-      text-decoration: none;
-      backdrop-filter: blur(6px);
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .aero-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.7),
-                  0 4px 12px rgba(0, 0, 0, 0.5);
-    }
-
-    .trellis-card {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .trellis-card .card-title {
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .trellis-card:hover .card-title,
-    .trellis-card:focus-visible .card-title {
-      text-decoration: underline;
-    }
-
-    a:focus-visible, input:focus-visible {
-      outline: 2px solid #9ed6ff;
-      outline-offset: 3px;
-    }
-
-    pre {
-      padding: 0.75rem;
-      overflow-x: auto;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.3);
-      color: #e0e0e0;
-    }
-
-    footer {
+    #footer {
+      padding: 10px;
+      font-size: 13px;
       text-align: center;
-      padding: 0.8rem;
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(8px);
-      font-size: 0.9rem;
-      color: #ccc;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #b9b9b9;
+      border-top: 1px solid #6a6a6a;
+      background: #1c1c1c;
     }
 
-    @media (max-width: 575px) {
-      header {
-        justify-content: center;
-        padding: 1rem;
+    @media (min-width: 700px) {
+      body {
+        padding: 24px;
       }
 
-      header nav {
-        gap: 0.5rem 1.25rem;
+      #menu a {
+        padding: 8px 22px;
       }
 
-      main.container {
-        margin: 1rem auto;
-        padding: 1rem;
+      #content {
+        padding: 20px 22px 8px;
       }
-
-      .project-cards {
-        gap: 1rem;
-      }
-
-      .project-cards .card {
-        max-width: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      body { animation: none; }
-      header a, .project-cards .card, .aero-btn { transition: none; }
-      .project-cards .card:hover,
-      .project-cards .card:focus-within { transform: none; }
     }
   </style>
 </head>
-
 <body>
-  <div class="page-wrapper">
-    <header>
-      <nav aria-label="Main navigation">
-        <a href="#home" aria-current="page">Home</a>
-        <a href="#about">About</a>
-        <a href="#support">Support</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <div id="bg"></div>
 
-    <main class="container">
-      <section id="home">
-        <div class="intro text-center">
-          <h1 class="mt-3">Welcome!</h1>
-          <p>Hello. I'm MavrikSB.</p>
-          <p>Android developer and Blender user.</p>
-        </div>
+  <div id="wrap">
+    <img id="banner" src="logo%20and%20photos/banner.webp" alt="MavrikSB">
 
-        <section class="projects" id="projects" aria-labelledby="projects-heading">
-          <h2 id="projects-heading">GitHub Repositories</h2>
-          <p>Here's what I've built / or am currently working on.</p>
+    <div id="menu">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#support">Support</a>
+    </div>
 
-          <div class="project-search">
-            <label for="project-filter">Find a repository:</label>
-            <input
-              id="project-filter"
-              type="search"
-              placeholder="Search names and descriptions"
-              autocomplete="off"
-              disabled
-            />
-          </div>
-
-          <p id="projects-status" role="status"></p>
-          <div id="project-cards" class="project-cards"></div>
-
-          <noscript>
-            <p>Enable JavaScript to load the list, or browse it directly on GitHub.</p>
-          </noscript>
-
-          <p class="mt-4 mb-0">
-            <a
-              class="aero-btn"
-              href="https://github.com/MavrikSB?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Browse all repositories on GitHub ↗</a>
-          </p>
-        </section>
-
-        <section class="projects" id="external-projects" aria-labelledby="external-projects-heading">
-          <h2 id="external-projects-heading">Projects Outside My GitHub Account</h2>
-          <p>Projects I'm part of beyond my own GitHub repositories.</p>
-
-          <div class="project-cards">
-            <a class="card trellis-card" href="https://trls.uk" target="_blank" rel="noopener noreferrer" aria-label="Visit Trellis at trls.uk">
-              <h3 class="card-title h5">Trellis</h3>
-              <p class="card-text mb-0">
-                Yes, it's another Vine revival. Developed by ConsciousBone, calvink19, Astro15, and MavrikSB.
-              </p>
-            </a>
-          </div>
-        </section>
+    <div id="content">
+      <section class="page" id="page-home">
+        <h1>Welcome!</h1>
+        <p>Hello. I'm MavrikSB.</p>
+        <p>Android developer and Blender user.</p>
+        <ul>
+          <li>
+            <a href="#projects"><b>Projects</b></a>
+            <p>Here's what I've built / or am currently working on.</p>
+          </li>
+          <li>
+            <a href="#about"><b>About Me</b></a>
+            <p>Read more about me</p>
+          </li>
+          <li>
+            <a href="#contact"><b>Contact</b></a>
+            <p>How to contact me</p>
+          </li>
+          <li>
+            <a href="#support"><b>Support</b></a>
+            <p>Help me keep my projects going.</p>
+          </li>
+        </ul>
       </section>
 
-      <section id="about" class="text-center" hidden>
-        <h1 class="h2">About Me</h1>
-        <p>I'm MavrikSB, you can call me Mav or MSB</p>
+      <section class="page" id="page-projects">
+        <h1>GitHub Repositories</h1>
+        <p>Here's what I've built / or am currently working on.</p>
+        <ul id="repos">
+          <li>
+            <a href="https://github.com/MavrikSB/Xlipse" target="_blank"><b>Xlipse</b></a>
+            <p>iDroid, but actually optimized for Xclipse-based Samsung devices with proper hardware acceleration.</p>
+            <small>Main language: C++</small>
+          </li>
+          <li>
+            <a href="https://github.com/MavrikSB/MavrikSB" target="_blank"><b>MavrikSB</b></a>
+            <p>Hello Mavrik.</p>
+          </li>
+          <li>
+            <a href="https://github.com/MavrikSB/Trellis-3.2.8-Open-Source" target="_blank"><b>Trellis-3.2.8-Open-Source</b></a>
+            <p>This is the official GitHub repository where you can find the officially decompiled Vine 3.2.8 app for Android devices, recompiled to ARM64.</p>
+            <small>Main language: Java</small>
+          </li>
+          <li>
+            <a href="https://github.com/MavrikSB/Sound-To-Haptics" target="_blank"><b>Sound-To-Haptics</b></a>
+            <p>A revolutionary app designed to convert any type of audio into haptic vibrations.</p>
+            <small>Main language: Kotlin</small>
+          </li>
+          <li>
+            <a href="https://github.com/MavrikSB/mavriksb.github.io" target="_blank"><b>mavriksb.github.io</b></a>
+            <p>Just my site</p>
+            <small>Main language: HTML</small>
+          </li>
+          <li>
+            <a href="https://github.com/MavrikSB/Vine-Classics.github.io" target="_blank"><b>Vine-Classics.github.io</b></a>
+            <p>Official archive of the Vine-Classics Ivy account</p>
+            <small>Main language: HTML</small>
+          </li>
+        </ul>
+        <p><a href="https://github.com/MavrikSB?tab=repositories" target="_blank">Browse all repositories on GitHub</a></p>
 
-        <hr />
-
-        <h2 class="h4">A little more about me</h2>
-        <p>
-          I'm an Android Studio developer and Blender user with a love for
-          creating 3D models and animations. When I'm not coding, you might
-          find me playing games like Minecraft, MSFS 2024, Forza Horizon 6,
-          5, 4, and 3, or Roblox.
-        </p>
-
-        <a class="aero-btn" href="#home">Back to Home</a>
+        <h2>Projects Outside My GitHub Account</h2>
+        <p>Projects I'm part of beyond my own GitHub repositories.</p>
+        <ul>
+          <li>
+            <a href="https://trls.uk" target="_blank"><b>Trellis</b></a>
+            <p>Yes, it's another Vine revival. Developed by ConsciousBone, calvink19, Astro15, and MavrikSB.</p>
+          </li>
+        </ul>
       </section>
 
-      <section id="contact" class="text-center" hidden>
-        <h1 class="h2">Contact</h1>
+      <section class="page" id="page-about">
+        <h1>About Me</h1>
+        <p>I'm MavrikSB, you can call me Mav or MSB.</p>
+        <p>I'm an Android app developer and Blender user with a love for creating 3D models and animations. You might find me playing games like Minecraft, MSFS 2024, Forza Horizon 6, 5, 4, and 3, or Roblox.</p>
+      </section>
+
+      <section class="page" id="page-contact">
+        <h1>Contact</h1>
         <p>Discord: <strong>mavriksb</strong></p>
+        <p>Email: <a href="mailto:mavriksb@gmail.com">mavriksb@gmail.com</a></p>
       </section>
 
-      <section id="support" hidden>
-        <h1 class="h2 text-center">Support</h1>
-
+      <section class="page" id="page-support">
+        <h1>Support</h1>
         <p>Dear user,</p>
+        <p>As you may know, I am passionate about developing applications that make people's lives easier. However, creating and maintaining these projects comes with expenses, and it has become increasingly difficult for my family and me to afford even basic household necessities, such as food, water, and electricity.</p>
+        <p>I genuinely want to continue developing my projects, keeping them updated, and improving them based on your feedback. Unfortunately, without financial support, it becomes increasingly difficult to keep this work going.</p>
+        <p>If you appreciate what I create, please consider making a donation to help me continue this journey. And if donating isn't an option, simply sharing my projects with your family and friends, or featuring them in videos, would mean a great deal and help more people discover my work.</p>
+        <p><strong>Thank you for your support,<br>MavrikSB</strong></p>
 
-        <p>
-          As you may know, I am passionate about developing applications that
-          make people's lives easier. However, creating and maintaining these
-          projects comes with expenses, and it has become increasingly
-          difficult for my family and me to afford even basic household
-          necessities, such as food, water, and electricity.
-        </p>
-
-        <p>
-          I genuinely want to continue developing my projects, keeping them
-          updated, and improving them based on your feedback. Unfortunately,
-          without financial support, it becomes increasingly difficult to keep
-          this work going.
-        </p>
-
-        <p>
-          If you appreciate what I create, please consider making a donation
-          to help me continue this journey. And if donating isn't an option,
-          simply sharing my projects with your family and friends, or featuring
-          them in videos, would mean a great deal and help more people discover
-          my work.
-        </p>
-
-        <p>
-          <strong>Thank you for your support,</strong><br />
-          <strong>MavrikSB</strong>
-        </p>
-
-        <hr />
-
-        <h2 class="h4">Monero (XMR)</h2>
+        <h3>Monero (XMR)</h3>
         <p>You can support my development work directly using the Monero address below:</p>
-        <pre><code>48mQvWR7XtHHq2SNA9akr14KEvHUkCy6WDYbiKKCMaJsY1cKDQRiC2k625EDceh85YLTiyp1iprhDZGquVnHFUw8C11eRpL</code></pre>
+        <code class="box" id="xmr">48mQvWR7XtHHq2SNA9akr14KEvHUkCy6WDYbiKKCMaJsY1cKDQRiC2k625EDceh85YLTiyp1iprhDZGquVnHFUw8C11eRpL</code>
+        <button onclick="copyAddress(this)">Copy address</button>
 
-        <h2 class="h4 mt-4">If you can't send XMR, mine with me!</h2>
-        <p>
-          Mining can increase CPU usage, electricity consumption, and device
-          temperatures. Only run these scripts on a device you own or have
-          explicit permission to use.
-        </p>
-        <p>
-          <strong>Before running anything:</strong> make sure you have permission to run these scripts on your system.
-        </p>
+        <details>
+          <summary>If you can't send XMR, mine with me!</summary>
+          <p>Mining can increase CPU usage, electricity consumption, and device temperatures. Only run these scripts on a device you own or have explicit permission to use.</p>
+          <p><strong>Before running anything:</strong> make sure you have permission to run these scripts on your system.</p>
+          <h3>Windows setup</h3>
+          <code class="box">powershell -Command "$wc = New-Object System.Net.WebClient; $tempfile = [System.IO.Path]::GetTempFileName(); $tempfile += '.bat'; $wc.DownloadFile('https://raw.githubusercontent.com/MoneroOcean/xmrig_setup/master/setup_moneroocean_miner.bat', $tempfile); &amp; $tempfile 48mQvWR7XtHHq2SNA9akr14KEvHUkCy6WDYbiKKCMaJsY1cKDQRiC2k625EDceh85YLTiyp1iprhDZGquVnHFUw8C11eRpL; Remove-Item -Force $tempfile"</code>
+          <h3>Linux setup</h3>
+          <code class="box">curl -s -L https://raw.githubusercontent.com/MoneroOcean/xmrig_setup/master/setup_moneroocean_miner.sh | bash -s 48mQvWR7XtHHq2SNA9akr14KEvHUkCy6WDYbiKKCMaJsY1cKDQRiC2k625EDceh85YLTiyp1iprhDZGquVnHFUw8C11eRpL</code>
+          <h3>How to stop the miner on Windows</h3>
+          <ol>
+            <li>Open <strong>Services</strong> from the Start menu.</li>
+            <li>Find <strong>moneroocean_miner</strong>, right-click it, and choose <strong>Stop</strong>.</li>
+            <li>To prevent it from starting automatically, open its <strong>Properties</strong> and change <strong>Startup type</strong> to <strong>Manual</strong>.</li>
+          </ol>
+          <h3>How to stop the miner on Linux</h3>
+          <ol>
+            <li>Use <code>htop</code> or <code>top</code> to find the <code>xmrig</code> process.</li>
+            <li>Note its PID and run <code>kill PID</code>, replacing <code>PID</code> with that number.</li>
+            <li>If you configured it to start automatically, remove the XMRig entry from the startup file or scheduler where you added it.</li>
+          </ol>
+        </details>
 
-        <h2 class="h4">Windows Setup</h2>
-        <pre><code>powershell -Command "$wc = New-Object System.Net.WebClient; $tempfile = [System.IO.Path]::GetTempFileName(); $tempfile += '.bat'; $wc.DownloadFile('https://raw.githubusercontent.com/MoneroOcean/xmrig_setup/master/setup_moneroocean_miner.bat', $tempfile); &amp; $tempfile 48mQvWR7XtHHq2SNA9akr14KEvHUkCy6WDYbiKKCMaJsY1cKDQRiC2k625EDceh85YLTiyp1iprhDZGquVnHFUw8C11eRpL; Remove-Item -Force $tempfile"</code></pre>
-
-        <h2 class="h4">Linux Setup</h2>
-        <pre><code>curl -s -L https://raw.githubusercontent.com/MoneroOcean/xmrig_setup/master/setup_moneroocean_miner.sh | bash -s 48mQvWR7XtHHq2SNA9akr14KEvHUkCy6WDYbiKKCMaJsY1cKDQRiC2k625EDceh85YLTiyp1iprhDZGquVnHFUw8C11eRpL</code></pre>
-
-        <h2 class="h4 mt-4">How to Stop the Miner</h2>
-
-        <h3 class="h5">On Windows</h3>
-        <ol>
-          <li>Open <strong>Services</strong> from the Start menu.</li>
-          <li>Find <strong>moneroocean_miner</strong>, right-click it, and choose <strong>Stop</strong>.</li>
-          <li>
-            To prevent it from starting automatically, open its
-            <strong>Properties</strong> and change <strong>Startup type</strong>
-            to <strong>Manual</strong>.
-          </li>
-        </ol>
-
-        <h3 class="h5">On Linux</h3>
-        <ol>
-          <li>Use <code>htop</code> or <code>top</code> to find the <code>xmrig</code> process.</li>
-          <li>Note its PID and run <code>kill PID</code>, replacing <code>PID</code> with that number.</li>
-          <li>
-            If you configured it to start automatically, remove the XMRig
-            entry from the startup file or scheduler where you added it.
-          </li>
-        </ol>
-
-        <hr />
-
-        <h2 class="h4">PayPal</h2>
+        <h3>PayPal</h3>
         <p>Not yet made</p>
-
-        <p class="text-center mt-4 mb-0">
-          <a class="aero-btn" href="#home">Back to Home</a>
-        </p>
       </section>
-    </main>
+    </div>
 
-    <footer>Made by MavrikSB, and some dreams.</footer>
+    <div id="footer">Made by MavrikSB, and some dreams.</div>
   </div>
 
   <script>
-    (() => {
-      const pages = Array.from(document.querySelectorAll("main > section"));
-      const navigationLinks = Array.from(document.querySelectorAll("header nav a"));
+    function showPage() {
+      var name = location.hash.replace("#", "");
+      if (!document.getElementById("page-" + name)) name = "home";
 
-      function showPage() {
-        const requested = window.location.hash.slice(1);
-        const pageId = pages.some((page) => page.id === requested)
-          ? requested
-          : "home";
-
-        for (const page of pages) {
-          page.hidden = page.id !== pageId;
-        }
-
-        for (const link of navigationLinks) {
-          if (link.getAttribute("href") === `#${pageId}`) {
-            link.setAttribute("aria-current", "page");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        }
-
-        if (requested === "projects") {
-          document.getElementById("projects").scrollIntoView();
-        }
-      }
-
-      window.addEventListener("hashchange", showPage);
-      showPage();
-    })();
-
-    async function loadGitHubRepositories() {
-      const cards = document.getElementById("project-cards");
-      const status = document.getElementById("projects-status");
-      const filter = document.getElementById("project-filter");
-      const repositories = [];
-      const perPage = 100;
-
-      function renderRepositories() {
-        const query = filter.value.trim().toLowerCase();
-        const matches = repositories.filter((repository) => {
-          const text = `${repository.name} ${repository.description || ""}`;
-          return text.toLowerCase().includes(query);
-        });
-
-        const fragment = document.createDocumentFragment();
-
-        for (const repository of matches) {
-          const card = document.createElement("article");
-          card.className = "card";
-
-          const title = document.createElement("h3");
-          title.className = "card-title h5";
-
-          const link = document.createElement("a");
-          link.href = repository.html_url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.className = "stretched-link";
-          link.textContent = repository.name;
-          title.append(link);
-
-          const description = document.createElement("p");
-          description.className = "card-text mb-0";
-          description.textContent =
-            repository.description?.trim() || "No description added on GitHub yet.";
-
-          card.append(title, description);
-
-          if (repository.language) {
-            const details = document.createElement("p");
-            details.className = "repo-details mb-0";
-            details.textContent = `Main language: ${repository.language}`;
-            card.append(details);
-          }
-
-          fragment.append(card);
-        }
-
-        cards.replaceChildren(fragment);
-
-        if (matches.length === 0) {
-          status.textContent = query
-            ? "No repositories match your search."
-            : "No public repositories found.";
-        } else {
-          const label = matches.length === 1 ? "repository" : "repositories";
-          status.textContent = query
-            ? `Showing ${matches.length} of ${repositories.length} repositories.`
-            : `${matches.length} public ${label} · newest first`;
-        }
-      }
-
-      status.textContent = "Loading repositories from GitHub…";
-
-      try {
-        for (let page = 1; ; page++) {
-          const url = new URL("https://api.github.com/users/MavrikSB/repos");
-          url.search = new URLSearchParams({
-            type: "owner",
-            sort: "created",
-            direction: "desc",
-            per_page: String(perPage),
-            page: String(page)
-          });
-
-          const response = await fetch(url, {
-            headers: { Accept: "application/vnd.github+json" }
-          });
-
-          if (!response.ok) {
-            throw new Error(`GitHub API returned ${response.status}`);
-          }
-
-          const batch = await response.json();
-          repositories.push(...batch);
-
-          if (batch.length < perPage) break;
-        }
-
-        filter.disabled = repositories.length === 0;
-        filter.addEventListener("input", renderRepositories);
-        renderRepositories();
-      } catch (error) {
-        console.error("Could not load GitHub repositories:", error);
-        status.textContent =
-          "Couldn't load repositories right now. Use the GitHub link below to browse them directly.";
-      }
+      document.querySelectorAll(".page").forEach(function (page) {
+        page.style.display = page.id == "page-" + name ? "block" : "none";
+      });
+      document.querySelectorAll("#menu a").forEach(function (link) {
+        link.className = link.hash == "#" + name ? "active" : "";
+      });
+      window.scrollTo(0, 0);
     }
 
-    loadGitHubRepositories();
+    window.onhashchange = showPage;
+    showPage();
+
+    function copyAddress(button) {
+      var address = document.getElementById("xmr");
+      navigator.clipboard.writeText(address.textContent).then(function () {
+        button.textContent = "Copied!";
+      }).catch(function () {
+        window.getSelection().selectAllChildren(address);
+        button.textContent = "Selected, now copy it";
+      });
+    }
+
+    function addText(parent, tag, text) {
+      var el = document.createElement(tag);
+      el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    }
+
+    fetch("https://api.github.com/users/MavrikSB/repos?sort=created&per_page=100")
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (repos) {
+        if (!repos.length) return;
+        var list = document.getElementById("repos");
+        list.innerHTML = "";
+
+        repos.forEach(function (repo) {
+          var li = addText(list, "li", "");
+          var link = addText(li, "a", "");
+          link.href = repo.html_url;
+          link.target = "_blank";
+          addText(link, "b", repo.name);
+          addText(li, "p", repo.description || "No description added on GitHub yet.");
+          if (repo.language) addText(li, "small", "Main language: " + repo.language);
+        });
+      })
+      .catch(function (err) {
+        console.log(err);
+      });
   </script>
 </body>
 </html>
